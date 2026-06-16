@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ATELIÊ — Moda autoral · Demo Devan Shell Tech</title>
+<meta name="description" content="Demo de loja de roupas / moda — desenvolvida por Devan Shell Tech." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1a1714; --ink-2:#5a534c; --paper:#f6f2ec; --paper-2:#ece5db;
+    --accent:#9a6b4f; --line:#ddd3c6; --gold:#b08d57;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  /* ── Top bar / nav ── */
+  .topbar{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.18em;text-align:center;padding:9px;text-transform:uppercase}
+  nav{position:sticky;top:0;z-index:50;background:rgba(246,242,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:.32em;padding-left:.32em}
+  .nav-links{display:flex;gap:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .nav-links a{position:relative;padding:4px 0;color:var(--ink-2);transition:color .25s}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .3s}
+  .nav-links a:hover{color:var(--ink)}.nav-links a:hover::after{width:100%}
+  .nav-ico{display:flex;gap:20px;align-items:center}
+  .nav-ico svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.3;cursor:pointer}
+  .cart-chip{position:relative}
+  .cart-count{position:absolute;top:-8px;right:-10px;background:var(--accent);color:#fff;font-size:10px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-weight:500}
+
+  /* ── Hero ── */
+  .hero{position:relative;min-height:78vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;padding:60px 0}
+  .hero-copy .kicker{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  .hero-copy h1{font-family:var(--serif);font-size:clamp(48px,7vw,92px);line-height:.98;font-weight:600;letter-spacing:-.01em}
+  .hero-copy h1 em{font-style:italic;color:var(--accent)}
+  .hero-copy p{max-width:380px;color:var(--ink-2);margin:26px 0 34px;font-size:16px}
+  .btn{display:inline-block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:16px 38px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);transition:.3s;cursor:pointer}
+  .btn:hover{background:transparent;color:var(--ink)}
+  .btn-ghost{background:transparent;color:var(--ink);margin-left:10px}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .hero-img{position:relative;aspect-ratio:4/5;overflow:hidden}
+  .hero-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.1) contrast(1.02)}
+  .hero-tag{position:absolute;left:-26px;bottom:42px;background:var(--paper);padding:18px 26px;box-shadow:0 18px 50px rgba(26,23,20,.16)}
+  .hero-tag .s{font-family:var(--serif);font-size:30px;font-weight:700}
+  .hero-tag .l{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+
+  /* ── Marquee ── */
+  .marquee{max-width:min(1300px,94vw);margin:0 auto;overflow:hidden;display:flex;align-items:center;white-space:nowrap;border-block:1px solid var(--line);padding:18px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  .mq-track{flex:none;display:inline-block;white-space:nowrap;font-size:0;line-height:1;animation:slide 32s linear infinite}
+  .mq-group{display:inline-block;white-space:nowrap;font-family:var(--serif);font-size:31px;font-style:italic;color:var(--ink-2)}
+  .mq-group b{color:var(--accent);font-style:normal;margin:0 26px;font-weight:600}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ── Section heads ── */
+  .sec{padding:90px 0}
+  .sec-head{text-align:center;margin-bottom:54px}
+  .sec-head .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(34px,5vw,52px);font-weight:600}
+
+  /* ── Products ── */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .card{cursor:pointer}
+  .card .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper-2);margin-bottom:16px}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .card:hover .ph img{transform:scale(1.05)}
+  .card .badge{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px}
+  .card .add{position:absolute;left:14px;right:14px;bottom:14px;background:var(--paper);color:var(--ink);text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:13px;opacity:0;transform:translateY(10px);transition:.3s}
+  .card:hover .add{opacity:1;transform:none}
+  .card .add:hover{background:var(--ink);color:var(--paper)}
+  .card h3{font-family:var(--serif);font-size:21px;font-weight:600}
+  .card .pr{color:var(--accent);font-size:15px;margin-top:3px}
+  .card .pr s{color:var(--ink-2);opacity:.6;margin-right:8px}
+
+  /* ── Editorial split ── */
+  .split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;background:var(--paper-2)}
+  .split img{width:100%;height:100%;object-fit:cover;min-height:440px}
+  .split .txt{padding:70px}
+  .split .txt .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .split .txt h2{font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.05;margin-bottom:20px}
+  .split .txt p{color:var(--ink-2);max-width:420px;margin-bottom:30px}
+
+  /* ── Newsletter / footer ── */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 36px}
+  .news{text-align:center;max-width:520px;margin:0 auto 70px}
+  .news h2{font-family:var(--serif);font-size:40px;font-weight:600;margin-bottom:12px}
+  .news p{color:#b9b1a6;margin-bottom:28px}
+  .news form{display:flex;border:1px solid #4a443d}
+  .news input{flex:1;background:transparent;border:0;padding:16px 20px;color:var(--paper);font-family:var(--sans);font-size:14px;outline:none}
+  .news button{background:var(--paper);color:var(--ink);border:0;padding:0 30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+  .fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;border-top:1px solid #34302a;padding-top:46px}
+  .fcols .brand{color:var(--paper);margin-bottom:14px}
+  .fcols p{color:#9a938a;font-size:14px;max-width:280px}
+  .fcols h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7d766c;margin-bottom:18px}
+  .fcols ul{list-style:none}.fcols li{margin-bottom:11px;font-size:14px;color:#c5bdb2}
+  .copyr{text-align:center;color:#6e675e;font-size:12px;letter-spacing:.1em;margin-top:54px}
+
+  /* cart drawer */
+  .scrim{position:fixed;inset:0;background:rgba(26,23,20,.45);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:400px;max-width:92vw;background:var(--paper);z-index:90;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(26,23,20,.2)}
+  .drawer.on{transform:none}
+  .dh{display:flex;align-items:center;justify-content:space-between;padding:24px 26px;border-bottom:1px solid var(--line)}
+  .dh h3{font-family:var(--serif);font-size:24px;font-weight:700}
+  .dh .x{cursor:pointer;font-size:22px;color:var(--ink-2);line-height:1}
+  .ditems{flex:1;overflow-y:auto;padding:6px 26px}
+  .di{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .di img{width:72px;height:90px;object-fit:cover;flex-shrink:0;background:var(--paper-2)}
+  .di .info{flex:1;display:flex;flex-direction:column}
+  .di .n{font-family:var(--serif);font-size:17px;font-weight:600}
+  .di .pr{color:var(--accent);font-size:14px;margin-top:2px}
+  .di .qt{margin-top:auto;display:flex;align-items:center;gap:12px}
+  .di .qt button{width:26px;height:26px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px;color:var(--ink);display:grid;place-items:center}
+  .di .qt button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .di .qt span{font-size:14px;min-width:18px;text-align:center}
+  .di .rm{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;align-self:flex-start;margin-top:6px}
+  .di .rm:hover{color:var(--accent)}
+  .empty{text-align:center;color:var(--ink-2);padding:64px 24px}
+  .empty .big{font-family:var(--serif);font-size:30px;color:var(--ink);margin-bottom:6px}
+  .df{padding:24px 26px;border-top:1px solid var(--line);background:var(--paper-2)}
+  .df .line{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2);margin-bottom:8px}
+  .df .tot{display:flex;justify-content:space-between;font-family:var(--serif);font-size:22px;font-weight:700;margin:10px 0 18px}
+  .df .co{width:100%;border:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:16px;cursor:pointer;transition:.3s}
+  .df .co:hover{background:var(--accent)}
+
+  /* toast */
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--ink);color:var(--paper);padding:15px 26px;font-size:13px;letter-spacing:.1em;z-index:99;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .hero{grid-template-columns:1fr;text-align:center}
+    .hero-img{display:none}
+    .grid{grid-template-columns:repeat(2,1fr);gap:18px}
+    .split{grid-template-columns:1fr}.split .txt{padding:44px 28px}.split img{min-height:300px}
+    .fcols{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){.dshell-back .dshell-txt{display:none}.dshell-back{padding:9px!important}}
+</style>
+</head>
+<body>
+  <div class="topbar">Frete grátis acima de R$ 299 · Parcele em até 6x sem juros · Nova coleção Inverno</div>
+
+  <nav>
+    <div class="wrap nav-in">
+      <div class="nav-left" style="display:flex;align-items:center;gap:12px"><a href="/" class="dshell-back" title="Voltar ao Devan Shell Tech" aria-label="Voltar ao Devan Shell Tech" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:30px;border:1px solid currentColor;color:inherit;text-decoration:none;opacity:.6;flex-shrink:0;font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1;white-space:nowrap"><span style="font-size:15px">←</span><span class="dshell-txt">&nbsp;Voltar ao Devan Shell Tech</span></a><div class="brand">ATELIÊ</div></div>
+      <div class="nav-links">
+        <a href="#novidades">Novidades</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#editorial">Editorial</a>
+        <a href="#sobre">Sobre</a>
+      </div>
+      <div class="nav-ico">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+        <div class="cart-chip" onclick="openCart()" style="cursor:pointer">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cc" style="display:none">0</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="wrap hero" id="novidades">
+    <div class="hero-copy">
+      <div class="kicker">Coleção Inverno '26</div>
+      <h1>Vista o seu<br><em>próprio</em> tempo.</h1>
+      <p>Peças autorais em algodão pima, linho e lã merino. Produção em pequenos lotes, feita pra durar — não pra seguir tendência.</p>
+      <a href="#colecao" class="btn">Ver coleção</a>
+      <a href="#editorial" class="btn btn-ghost">O atelier</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="Editorial de moda" loading="eager" />
+      <div class="hero-tag"><div class="s">120+</div><div class="l">Peças autorais</div></div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <span class="mq-group">Algodão pima<b>✦</b>Linho lavado<b>✦</b>Lã merino<b>✦</b>Produção consciente<b>✦</b>Pequenos lotes<b>✦</b>Costura à mão<b>✦</b>Tecidos naturais<b>✦</b></span>
+      <span class="mq-group">Algodão pima<b>✦</b>Linho lavado<b>✦</b>Lã merino<b>✦</b>Produção consciente<b>✦</b>Pequenos lotes<b>✦</b>Costura à mão<b>✦</b>Tecidos naturais<b>✦</b></span>
+    </div>
+  </div>
+
+  <section class="sec wrap" id="colecao">
+    <div class="sec-head">
+      <div class="kicker">Destaques</div>
+      <h2>Os mais desejados</h2>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="split" id="editorial">
+    <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80" alt="Atelier" loading="lazy" />
+    <div class="txt">
+      <div class="kicker">O Atelier</div>
+      <h2>Feito à mão,<br>perto de você.</h2>
+      <p>Cada peça nasce no nosso ateliê em São Paulo, costurada por artesãs parceiras. Sem coleção descartável: lançamos pouco, com tecidos certificados e acabamento que envelhece bonito.</p>
+      <a href="#sobre" class="btn">Conheça a história</a>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="sobre">
+    <div class="sec-head">
+      <div class="kicker">Por que ATELIÊ</div>
+      <h2>Detalhe em tudo</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div style="text-align:center">
+        <div style="font-family:var(--serif);font-size:46px;color:var(--accent)">01</div>
+        <h3 style="font-family:var(--serif);font-size:24px;margin:8px 0">Tecido honesto</h3>
+        <p style="color:var(--ink-2);font-size:15px">Fibras naturais rastreadas, sem poliéster escondido na etiqueta.</p>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--serif);font-size:46px;color:var(--accent)">02</div>
+        <h3 style="font-family:var(--serif);font-size:24px;margin:8px 0">Caimento sob medida</h3>
+        <p style="color:var(--ink-2);font-size:15px">Modelagem testada em corpos reais, do PP ao GG+.</p>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--serif);font-size:46px;color:var(--accent)">03</div>
+        <h3 style="font-family:var(--serif);font-size:24px;margin:8px 0">Troca sem dor</h3>
+        <p style="color:var(--ink-2);font-size:15px">30 dias pra trocar tamanho, com etiqueta de retorno inclusa.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="news">
+        <h2>Entre pra lista</h2>
+        <p>Receba os lançamentos antes de todo mundo e 10% off na primeira compra.</p>
+        <form onsubmit="event.preventDefault();this.reset();toast('Pronto! Cupom enviado pro seu e-mail ✓')">
+          <input type="email" placeholder="seu@email.com" required />
+          <button>Assinar</button>
+        </form>
+      </div>
+      <div class="fcols">
+        <div>
+          <div class="brand" style="font-size:24px">ATELIÊ</div>
+          <p>Moda autoral feita em pequenos lotes. São Paulo, Brasil.</p>
+        </div>
+        <div><h4>Loja</h4><ul><li>Novidades</li><li>Coleção</li><li>Acessórios</li><li>Sale</li></ul></div>
+        <div><h4>Ajuda</h4><ul><li>Trocas</li><li>Entregas</li><li>Tabela de medidas</li><li>Contato</li></ul></div>
+        <div><h4>Social</h4><ul><li>Instagram</li><li>Pinterest</li><li>TikTok</li></ul></div>
+      </div>
+      <div style="text-align:center;margin-bottom:16px"><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid currentColor;border-radius:30px;font:600 13px system-ui,-apple-system,sans-serif;letter-spacing:.04em;text-decoration:none;color:inherit;opacity:.7">↑ Voltar ao topo</a></div>
+      <div class="copyr">Demo fictícia · Desenvolvido por Devan Shell Tech · devanshelltech.com.br</div>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim" onclick="closeCart()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="dh"><h3>Sua sacola</h3><span class="x" onclick="closeCart()">✕</span></div>
+    <div class="ditems" id="ditems"></div>
+    <div class="df">
+      <div class="line"><span>Subtotal</span><span id="sub">R$ 0</span></div>
+      <div class="line"><span>Frete</span><span id="ship">Grátis</span></div>
+      <div class="tot"><span>Total</span><span id="tot">R$ 0</span></div>
+      <button class="co" onclick="alert('Demo: checkout simulado ✓')">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const products=[
+      {n:'Trench Linho Cru',p:'R$ 489',o:'R$ 690',b:'-28%',img:'1539109136881-3be0616acf4b'},
+      {n:'Tricô Merino Areia',p:'R$ 329',o:'',b:'Novo',img:'1576566588028-4147f3842f27'},
+      {n:'Camisa Pima Off',p:'R$ 259',o:'',b:'',img:'1602810318383-e386cc2a3ccf'},
+      {n:'Calça Alfaiataria',p:'R$ 379',o:'',b:'Novo',img:'1594633312681-425c7b97ccd1'},
+      {n:'Vestido Midi Linho',p:'R$ 419',o:'R$ 560',b:'-25%',img:'1595777457583-95e059d581b8'},
+      {n:'Blazer Estruturado',p:'R$ 599',o:'',b:'',img:'1591047139829-d91aecb6caea'},
+      {n:'Saia Plissada Lã',p:'R$ 289',o:'',b:'Novo',img:'1583496661160-fb5886a0aaaa'},
+      {n:'Suéter Gola Alta',p:'R$ 299',o:'R$ 380',b:'-21%',img:'1620799140408-edc6dcb6d633'},
+    ];
+    const g=document.getElementById('grid');
+    g.innerHTML=products.map((p,i)=>`
+      <div class="card">
+        <div class="ph">
+          ${p.b?`<span class="badge">${p.b}</span>`:''}
+          <img src="https://images.unsplash.com/photo-${p.img}?auto=format&fit=crop&w=500&q=80" alt="${p.n}" loading="lazy" />
+          <div class="add" onclick="add(event,${i})">+ Adicionar</div>
+        </div>
+        <h3>${p.n}</h3>
+        <div class="pr">${p.o?`<s>${p.o}</s>`:''}${p.p}</div>
+      </div>`).join('');
+
+    const brl=n=>'R$ '+n.toLocaleString('pt-BR');
+    const num=s=>parseInt(s.replace(/\D/g,''))||0;
+    let cart=[]; // {i, q}
+
+    function add(e,i){
+      e.stopPropagation();
+      const line=cart.find(l=>l.i===i);
+      if(line) line.q++; else cart.push({i,q:1});
+      renderCart(); openCart(); toast(products[i].n+' adicionado à sacola ✓');
+    }
+    function chg(i,d){
+      const line=cart.find(l=>l.i===i); if(!line) return;
+      line.q+=d; if(line.q<=0) cart=cart.filter(l=>l.i!==i);
+      renderCart();
+    }
+    function renderCart(){
+      const qty=cart.reduce((s,l)=>s+l.q,0);
+      const cc=document.getElementById('cc');
+      cc.textContent=qty; cc.style.display=qty?'grid':'none';
+      const box=document.getElementById('ditems');
+      if(!cart.length){
+        box.innerHTML='<div class="empty"><div class="big">Sacola vazia</div>Adicione peças pra continuar a compra.</div>';
+      }else{
+        box.innerHTML=cart.map(l=>{const p=products[l.i];return `
+          <div class="di">
+            <img src="https://images.unsplash.com/photo-${p.img}?auto=format&fit=crop&w=160&q=75" alt="${p.n}" />
+            <div class="info">
+              <div class="n">${p.n}</div>
+              <div class="pr">${p.p}</div>
+              <div class="qt"><button onclick="chg(${l.i},-1)">−</button><span>${l.q}</span><button onclick="chg(${l.i},1)">+</button></div>
+            </div>
+            <span class="rm" onclick="chg(${l.i},-99)">Remover</span>
+          </div>`}).join('');
+      }
+      const sub=cart.reduce((s,l)=>s+num(products[l.i].p)*l.q,0);
+      document.getElementById('sub').textContent=brl(sub);
+      document.getElementById('tot').textContent=brl(sub);
+    }
+    function openCart(){document.getElementById('drawer').classList.add('on');document.getElementById('scrim').classList.add('on')}
+    function closeCart(){document.getElementById('drawer').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
+    renderCart();
+
+    let tt;
+    function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+  </script>
+</body>
+</html>
